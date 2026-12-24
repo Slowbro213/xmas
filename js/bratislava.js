@@ -81,6 +81,167 @@ const Bratislava = (() => {
     ...dddd..dddd.........dddd...dddd....
   `);
 
+  const KISS = read(`
+    .....................................
+    ........HHHHHH.......................
+    ......HHHHHHHHHH.......JJJJJJ........
+    ......HHHHHHHHHHH....JJJJJJJJJJ......
+    ......HHHHHHHHHHH...JJJJJJJJJJJJ.....
+    ......HHHHHHHffff...JJJJJJJJJJJJJ....
+    ......HHHHfffffff...fffJJJJJJJJJJ....
+    ......HHfffffffff...ffffJJJpppJJJ....
+    ......HHfffkkkffff.fffffJJpppppJJ....
+    .......Hffffffffff.ffkkkfJpppppJJ....
+    .......fffppfffffqqffffffJJpppJJJ....
+    .......ffpppfffff..fffppffJJJJJJJ....
+    ........ffffffff...fffpppfJJJJJJJ....
+    ........yyyyyyyy....fffffJJJJJJJJ....
+    ........yyyyyyyy....wwwwwwwJJJJJJ....
+    ......nnnyynnnnnn...wwwwwwwwJJJJJ....
+    .....nnnnyynnnnwwrrrrrrwwrrrrJJJJ....
+    ....nnnNnyynnnnwwrrrrrrwwrrrrrJJJ....
+    ....nnNnnyynnnnnnnnnrrrrrrrrrrrJJ....
+    ....nnNnnyynnnnnnnnnnnRRrrrrrrrJJ....
+    ....nnNnnnnnnNNNNnnnnnRRrrrrrrr......
+    ....nnNnnnnnnn...rrrrrrrrrrrrrr......
+    ....rrNnnnnnnn...rrrrrrrrrrrrrr......
+    ....rrnnnnnnnn..rrrrrrrrrrrrrrrr.....
+    ......NNNNNNNN..rrrrrrrrrrrrrrrr.....
+    ......jjjjjjjj.rrrrrrrrrrrrrrrrrr....
+    ......jjjjjjjj.wwwwwwwwwwwwwwwwww....
+    ......jjj..jjj.....kkk...kkk.........
+    ......jjj..jjj.....kkk...kkkk........
+    ......jjj..jjj.....kkk....kkkkwddd...
+    ......jjj..jjj.....www.....kkkwddd...
+    ......ddd..ddd.....ddd..........dd...
+    ......ddd..ddd.....ddd..........dd...
+    .....dddd..dddd....dddd..............
+    .....dddd..dddd...ddd................
+  `);
+
+  const SNOWED = [
+    '........wwww', '......wwwwwww', '.....wwwwwwww', '....HwwHHwwwH', '....HHHHHHHHHH', '....HHHffHHHHH', '....HfffffffHH',
+    '....HfffffffH', '....fkkkfkkkf', '....fpfwfffpf', '....ffqfffqff', '.....ffqqqff', '......fffff',
+    '.....wwyyyyy', '.....yyyyyyy', '...wwwyynnnwn', ...COUPLE.slice(14).map(line => line.slice(0, 17)),
+  ].map(line => line.padEnd(COUPLE[0].length, '.'));
+
+  const LOVE = read(`
+    .rr.rr.
+    rrrrrrr
+    rrrrrrr
+    .rrrrr.
+    ..rrr..
+    ...r...
+  `);
+
+  const COOKIE = read(`
+    .bbb.bbb.
+    bbbbbbbbb
+    bbwbbbwbb
+    bwwwbwwwb
+    bbwwwwwbb
+    .bbwwwbb.
+    ..bbwbb..
+    ...bbb...
+    ....b....
+  `);
+
+  const MUG = read(`
+    .wwwwwww...
+    .rrrrrrrrr.
+    .rwwrwwr.rr
+    .rwwwwwr..r
+    .rrwwwrr..r
+    .rrrwrrrrr.
+    .rrrrrrrr..
+    ..rrrrr....
+  `);
+
+  const LOKSA = read(`
+    ...ttttttt...
+    .ttPPttmtttt.
+    ttPtttttttmtt
+    tttmmttttttmt
+    tttttttPttttt
+    ttmttttttmmtt
+    .ttttmmttttt.
+    ...ttttttt...
+  `);
+
+  const TEDDY = read(`
+    .bb.....bb.
+    bttbbbbbttb
+    bbbbbbbbbbb
+    .bbkbbbkbb.
+    .bbbtttbbb.
+    .bbbtkttbb.
+    ..bbtttbb..
+    ..rrrrrrr..
+    .bbbttrbbb.
+    bbbttttrbbb
+    .bbttttrbb.
+  `);
+
+  const CAT = read(`
+    oo.....oo
+    opo...opo
+    ooooooooo
+    ookoookoo
+    ookoookoo
+    oowwpwwoo
+    .owwwwwo.
+    ..ggggg..
+    .ooowooo.
+    .oowwwoo.
+  `);
+
+  const BIRD = [read(`
+    ..WW......
+    ..EWW.....
+    ...EEW..W.
+    .W..EEWWWo
+    ..WWWWWW..
+    ....WWW...
+    ..........
+    ..........
+  `), read(`
+    ..........
+    ..........
+    ........W.
+    .W..WWWWWo
+    ..WWEEWW..
+    ...EEWW...
+    ..EWW.....
+    ..WW......
+  `)];
+
+  const PARCEL = read(`
+    ..y.y..
+    ...y...
+    rrryrrr
+    rrryrrr
+    yyyyyyy
+    rrryrrr
+    rrryrrr
+  `);
+
+  const CHUTE = read(`
+    ....wwwww....
+    ..rrwwwwwrr..
+    .rrrwwwwwrrr.
+    rrrrwwwwwrrrr
+    rrrrwwwwwrrrr
+    r..r..w..r..r
+  `);
+
+  const HOLE = read(`
+    ....SSSSSSSSSSSSS....
+    ..SSkkkkkkkkkkkkkSS..
+    .SkkkkkkkkkkkkkkkkkS.
+    SSkkkkkkkkkkkkkkkkkSS
+    .SSSSSSSSSSSSSSSSSSS.
+  `);
+
   const SLEIGH = read(`
     ................ww..................
     ...............www.rr...............
@@ -463,7 +624,7 @@ const Bratislava = (() => {
       block(grid, rise + 9, c, 1, 5, 'W');
       block(grid, rise + 13, c, 5, 5, 'd');
       block(grid, rise + 14, c + 1, 3, 3, dark ? 'y' : 'o');
-      if (!dark) windows.push({ r: rise + 4, c: c + 1, tall: 4, wide: 3 });
+      windows.push({ r: rise + 4, c: c + 1, tall: 4, wide: 3, off: dark });
     }
     return { grid, windows };
   }
@@ -605,7 +766,7 @@ const Bratislava = (() => {
         if (shutters) block(grid, r, c - 1, 4, 5, 'e');
         block(grid, r, c, 4, 3, luck < 0.22 ? 'v' : luck < 0.45 ? 'o' : 'y');
         block(grid, r + 4, c, 1, 3, 'W');
-        if (luck >= 0.22) windows.push({ r, c, tall: 4, wide: 3, dim: luck < 0.45 });
+        windows.push({ r, c, tall: 4, wide: 3, dim: luck < 0.45, off: luck < 0.22 });
       }
     }
 
@@ -687,7 +848,8 @@ const Bratislava = (() => {
   }
 
   return {
-    YARN, COUPLE, SLEIGH, FLYING, HUT, LAMP, GIFTS, HEART, CUMIL, WARNING, FOUNTAIN,
+    YARN, COUPLE, KISS, SNOWED, SLEIGH, FLYING, HUT, LAMP, GIFTS, HEART, CUMIL, HOLE, WARNING, FOUNTAIN,
+    LOVE, COOKIE, MUG, LOKSA, TEDDY, CAT, BIRD, PARCEL, CHUTE,
     punch: () => stall(PUNCH), lokse: () => stall(LOKSE),
     tower, hall, gate, castle, house, tree, fence, clamp, chance,
   };

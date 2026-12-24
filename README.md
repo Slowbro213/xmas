@@ -4,7 +4,8 @@
 
 Pull the thread and the sweater comes undone, to the sound of "Jingle Bells" on a
 music box. Behind it are a letter and the Christmas market in Bratislava's Old Town,
-with a big tree and Santa flying past.
+with a big tree and Santa flying past. Nearly everything in the city does something
+when you tap it, and so does the sky.
 
 ## Changing the words
 
@@ -31,9 +32,10 @@ description are near the top of `index.html`, and its picture is `preview.jpg`.
 | `text.js` | all the words, and the switch for the music |
 | `js/patterns.js` | the knitting chart: letters, reindeer, trees, snowflakes |
 | `js/wool.js` | draws stitches, loose yarn, the ball and the pom-poms |
-| `js/music.js` | the music box |
+| `js/music.js` | the music box and the sounds of the city |
 | `js/bratislava.js` | the drawings of the city: the two people, the stalls, the buildings |
 | `js/city.js` | puts the city together, lights it and lets Santa fly past |
+| `js/surprises.js` | what happens when something in the city is tapped |
 | `js/main.js` | knits the sweater, hangs the thread, unravels it |
 | `style.css` | the letter, the tag and the night sky |
 

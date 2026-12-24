@@ -47,6 +47,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+html, body { touch-action: manipulation; }
 html.covered, html.covered body { overflow: hidden; touch-action: pinch-zoom; }
 
 body {
@@ -54,6 +55,7 @@ body {
   font: 400 1.125rem/1.62 var(--type);
   -webkit-tap-highlight-color: transparent;
 }
+.touchable { cursor: pointer; }
 
 button {
   padding: 0;
@@ -140,6 +142,18 @@ button {
 .santa { z-index: 3; }
 .city { z-index: 2; }
 #city { box-shadow: 0 6rem #e8eefb; }
+
+.spots {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  width: 100%;
+  pointer-events: none;
+}
+.spots button { position: absolute; pointer-events: none; }
+.spots button:focus-visible { box-shadow: 0 0 0 10px #1c265c66; }
+.covered .spots { visibility: hidden; }
 
 .lights { animation: twinkle var(--every) ease-in-out infinite alternate; }
 @keyframes twinkle { from { opacity: .05; } }

@@ -646,6 +646,7 @@
         g.arc(f.x, f.y, f.r, 0, 6.29);
         g.fill();
       }
+      if (canvas === snow[0].canvas) Surprises.sky(g);
     }
   }
 
@@ -672,7 +673,7 @@
   function lookOutside() {
     const size = makeRoom();
     measured = letterEnd();
-    City.paint(W, H, dpr, size);
+    Surprises.set(City.paint(W, H, dpr, size));
     root.style.setProperty('--roofs', City.roofs(size, dpr) + 'px');
     if (calm) City.whistle(calm);
     gatherSnow();
@@ -729,7 +730,8 @@
     if (thread.shown && !(calm && mode === 'waiting')) moveThread(dt);
     if (mode === 'waiting' || mode === 'pulling') placeTag();
     drawThread();
-    if (mode !== 'waiting' && !calm) letItSnow(dt);
+    const fireworks = Surprises.run(dt, mode === 'open');
+    if (calm ? fireworks : mode !== 'waiting') letItSnow(calm ? 0 : dt);
     if (pulled > 0.85 && !calm) City.fly(dt);
   }
 
@@ -793,6 +795,26 @@
     }, { passive: true });
 
     ballButton.addEventListener('click', knitItBack);
+
+    let press = null;
+    const free = e => mode === 'open' && !e.target.closest?.('button');
+    addEventListener('pointerdown', e => {
+      press = e.isPrimary && !e.button && free(e) ? { x: e.clientX, y: e.clientY, at: performance.now() } : null;
+    });
+    addEventListener('pointerup', e => {
+      if (!press || !e.isPrimary) return;
+      const { x, y, at } = press;
+      press = null;
+      if (Math.hypot(e.clientX - x, e.clientY - y) < 12 && performance.now() - at < 700) Surprises.tap(e.clientX, e.clientY);
+    });
+    addEventListener('pointercancel', () => { press = null; });
+    addEventListener('click', e => { if (free(e)) e.preventDefault(); });
+    addEventListener('mousedown', e => {
+      if (free(e) && (Surprises.over(e.clientX, e.clientY) || (e.detail > 1 && !e.target.closest('p, h1')))) e.preventDefault();
+    });
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'mouse') root.classList.toggle('touchable', free(e) && Surprises.over(e.clientX, e.clientY));
+    });
 
     const sound = $('sound');
     if (!music) {

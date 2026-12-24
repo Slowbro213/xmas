@@ -50,9 +50,14 @@ const Music = (() => {
     out.connect(echo).connect(wet).connect(limit);
   }
 
-  function pluck(target, note, volume, when) {
-    const pitch = TONIC * Math.pow(2, STEPS[note] / 12);
-    for (const [ratio, level, decay] of [[1, 1, 1.7], [2, 0.16, 0.8], [4.07, 0.15, 0.3], [8.9, 0.05, 0.07]]) {
+  const COMB = [[1, 1, 1.7], [2, 0.16, 0.8], [4.07, 0.15, 0.3], [8.9, 0.05, 0.07]];
+  const BELL = [[0.5, 0.4, 3.6], [1, 1, 2.8], [1.19, 0.5, 2.1], [1.5, 0.3, 1.6], [2, 0.5, 1.3], [2.67, 0.24, 0.8], [4.1, 0.12, 0.4]];
+
+  const pluck = (target, note, volume, when) => sound(target, COMB, STEPS[note], volume, when);
+
+  function sound(target, parts, steps, volume, when) {
+    const pitch = TONIC * Math.pow(2, steps / 12);
+    for (const [ratio, level, decay] of parts) {
       const tone = target.createOscillator(), amp = target.createGain();
       tone.frequency.value = pitch * ratio;
       amp.gain.setValueAtTime(0, when);
@@ -94,6 +99,38 @@ const Music = (() => {
     }, () => {});
   }
 
+  const ready = () => on && audio && audio.state === 'running';
+
+  function ring(steps, { gap = 0, volume = 0.25, later = 0, bell = false } = {}) {
+    if (!ready()) return;
+    steps.forEach((step, i) => sound(audio, bell ? BELL : COMB, step, volume, audio.currentTime + later + i * gap));
+  }
+
+  let hiss;
+
+  function puff({ pitch, to = pitch, seconds, volume, later = 0 }) {
+    if (!ready()) return;
+    if (!hiss) {
+      hiss = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+      const data = hiss.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    }
+    const when = audio.currentTime + later;
+    const air = audio.createBufferSource(), shape = audio.createBiquadFilter(), amp = audio.createGain();
+    air.buffer = hiss;
+    air.loop = true;
+    shape.type = 'bandpass';
+    shape.Q.value = 0.8;
+    shape.frequency.setValueAtTime(pitch, when);
+    shape.frequency.exponentialRampToValueAtTime(to, when + seconds);
+    amp.gain.setValueAtTime(0, when);
+    amp.gain.linearRampToValueAtTime(volume, when + 0.006);
+    amp.gain.exponentialRampToValueAtTime(0.0001, when + seconds);
+    air.connect(shape).connect(amp).connect(out);
+    air.start(when, Math.random() * 0.5);
+    air.stop(when + seconds + 0.05);
+  }
+
   function toggle() {
     on = !on;
     if (on) wake();
@@ -101,5 +138,5 @@ const Music = (() => {
     return on;
   }
 
-  return { wake, play, playThrough, toggle };
+  return { wake, play, playThrough, ring, puff, toggle };
 })();
