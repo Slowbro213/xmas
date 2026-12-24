@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" class="covered sealed">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>Merry Christmas</title>
+
+  <meta property="og:title" content="Merry Christmas">
+  <meta property="og:description" content="There's a loose thread. Don't pull it.">
+  <meta property="og:image" content="https://slowbro213.github.io/xmas/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <meta name="robots" content="noindex">
+
+  <meta name="theme-color" content="#0a1230">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <noscript><style>.sealed .letter { visibility: visible; }</style></noscript>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <canvas class="flakes" id="flakes" aria-hidden="true"></canvas>
+
+  <main class="letter" id="letter">
+    <canvas class="garland" id="garland" aria-hidden="true"></canvas>
+    <h1 class="greeting" id="greeting" tabindex="-1">Merry Christmas</h1>
+    <div class="body" id="body"></div>
+    <div class="close" id="close">
+      <p class="signoff" id="signoff"></p>
+      <p class="signature" id="signature"></p>
+    </div>
+  </main>
+
+  <div class="haze" aria-hidden="true"></div>
+  <canvas class="santa" id="santa" aria-hidden="true"></canvas>
+  <canvas class="city" id="city" role="img" aria-label="The main square of Bratislava on a snowy night, with the Christmas market, a big tree full of lights and Santa flying by"></canvas>
+  <canvas class="city lights" style="--every: 2.1s" aria-hidden="true"></canvas>
+  <canvas class="city lights" style="--every: 2.9s" aria-hidden="true"></canvas>
+  <canvas class="city lights" style="--every: 3.7s" aria-hidden="true"></canvas>
+  <canvas class="flakes near" id="near" aria-hidden="true"></canvas>
+
+  <button class="ball" id="ball" type="button" disabled>
+    <span class="ball-yarn" id="ball-yarn"><canvas id="ball-canvas"></canvas></span>
+    <span class="ball-label" id="again"></span>
+  </button>
+
+  <canvas class="shade" id="shade" aria-hidden="true"></canvas>
+  <canvas class="wool" id="wool" role="img" aria-label="A knitted Christmas sweater with a loose thread"></canvas>
+  <canvas class="thread" id="thread" aria-hidden="true"></canvas>
+
+  <button class="tag" id="tag" type="button">
+    <span class="tag-card">
+      <span class="tag-side tag-front" id="tag-front"></span>
+      <span class="tag-side tag-back" id="tag-back"></span>
+    </span>
+  </button>
+
+  <button class="sound" id="sound" type="button" aria-label="Music" aria-pressed="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 17.5V5.8l9.5-2v11.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="6.6" cy="17.6" r="2.6" fill="currentColor"/>
+      <circle cx="16.1" cy="15.6" r="2.6" fill="currentColor"/>
+      <path class="sound-off" d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <script src="js/patterns.js"></script>
+  <script src="js/wool.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/bratislava.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
